@@ -1,18 +1,18 @@
-// Vercel serverless function entrypoint
-// This exports the Express app for Vercel
+#!/usr/bin/env node
+// Main server entry point for production
 import { randomBytes } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import express from 'express';
 import session from 'express-session';
 import helmet from 'helmet';
-import { IS_PRODUCTION, PORT } from '../server/config/environment.js';
-import { PUBLIC_DIRECTORY, RECEIPT_DIRECTORY, UPLOAD_DIRECTORY } from '../server/config/paths.js';
-import { db } from '../server/database.js';
-import { emailIsConfigured } from '../server/services/email.js';
-import { SqliteSessionStore } from '../server/repositories/sqlite-session-store.js';
-import { checkOrigin } from '../server/middleware/api-security.js';
-import { apiRouter, setupTaskRoutes } from '../server/routes/api-routes.js';
-import { tasks } from '../server/database.js';
+import { IS_PRODUCTION, PORT } from './server/config/environment.js';
+import { PUBLIC_DIRECTORY, RECEIPT_DIRECTORY, UPLOAD_DIRECTORY } from './server/config/paths.js';
+import { db } from './server/database.js';
+import { emailIsConfigured } from './server/services/email.js';
+import { SqliteSessionStore } from './server/repositories/sqlite-session-store.js';
+import { checkOrigin } from './server/middleware/api-security.js';
+import { apiRouter, setupTaskRoutes } from './server/routes/api-routes.js';
+import { tasks } from './server/database.js';
 
 await mkdir(UPLOAD_DIRECTORY, { recursive: true });
 await mkdir(RECEIPT_DIRECTORY, { recursive: true });
@@ -58,6 +58,14 @@ setupTaskRoutes(apiRouter, tasks);
 
 app.use((req, res) => {
   res.status(404).type('text/plain').send('Not found');
+});
+
+const port = PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server running on port ${port}`);
+  if (IS_PRODUCTION) {
+    console.log('Production mode enabled');
+  }
 });
 
 export default app;
