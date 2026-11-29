@@ -1,0 +1,1085 @@
+/* En-tetes des pages et cartes utilisees dans les galeries. */
+
+.page-intro {
+  padding: 128px 24px 48px;
+  background: linear-gradient(115deg, var(--brown), var(--brown-light));
+  color: var(--paper);
+}
+
+.page-intro__inner {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.page-intro h1 {
+  margin: 6px 0 8px;
+  font: 500 clamp(2.6rem, 7vw, 4.7rem)/1.04 Georgia, serif;
+  letter-spacing: -.055em;
+}
+
+.page-intro p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #dfcfbb;
+}
+
+.content-card, .wedding-card {
+  display: flex;
+  min-width: 0;
+  flex: 0 1 calc((100% - 40px) / 3);
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.content-card {
+  position: relative;
+  min-height: 360px;
+  justify-content: flex-end;
+  background: #352519;
+}
+
+.content-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .4s ease;
+}
+
+.content-card:hover .content-card__image {
+  transform: scale(1.03);
+}
+
+.gallery-parallax .content-card__image {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.12);
+  will-change: transform;
+  transition: none;
+}
+
+.gallery-parallax .content-card:hover .content-card__image {
+  transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.15);
+}
+
+.content-card__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 360px;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 22px;
+  background: linear-gradient(180deg, rgba(25, 16, 10, .02) 15%, rgba(25, 16, 10, .86) 100%);
+  color: white;
+  text-align: center;
+}
+
+.content-card h2 {
+  margin: 0 0 9px;
+  color: white;
+  font: 500 1.6rem Georgia, serif;
+}
+
+.content-card p {
+  margin: 0 0 10px;
+  color: #f0e4d4;
+}
+
+.content-card__category {
+  margin-bottom: 8px;
+  color: #f0e4d4;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.content-card .button {
+  margin-top: 12px;
+}
+
+.content-card .button {
+  border-color: rgba(255, 255, 255, .78);
+  background: rgba(255, 255, 255, .1);
+  color: white;
+}
+
+.card-meta {
+  font-size: .85rem;
+}
+
+.card-price {
+  font-weight: 700;
+}
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 28px;
+}
+
+.gallery-filters button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border: 1px solid #dfd5c8;
+  border-radius: 24px;
+  background: var(--paper);
+  color: #6b5845;
+  cursor: pointer;
+  font: inherit;
+  font-size: .76rem;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.gallery-filters button:hover, .gallery-filters button.is-active {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: white;
+}
+
+.gallery-filters button span {
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 12px;
+  background: rgba(120, 92, 62, .12);
+  font-size: .64rem;
+  text-align: center;
+}
+
+.gallery-filters button.is-active span {
+  background: rgba(255, 255, 255, .18);
+}
+
+.gallery-empty {
+  margin: 30px 0;
+  color: var(--muted);
+  text-align: center;
+}
+/* ===== GALERIE : sections par catégorie et par sous-groupe ===== */
+
+.gallery-sections {
+  display: grid;
+  gap: 54px;
+}
+/* espace entre les catégories */
+
+.gallery-category__title {
+  margin: 0 0 22px;
+  color: var(--brown);
+  font: 500 clamp(1.8rem, 4vw, 2.6rem)/1.1 Georgia, serif;
+  letter-spacing: -.02em;
+  text-align: center;
+}
+/* titre de catégorie */
+
+.gallery-subsection + .gallery-subsection {
+  margin-top: 38px;
+}
+/* espace entre sous-groupes */
+
+.gallery-subsection__title {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+/* titre de sous-groupe (ex. "Portrait seul") */
+/* ===== GALERIE : tuiles photo / vidéo (même style que l'accueil) ===== */
+
+.gallery-tile {
+  /* Les tuiles sont des <button>: on enlève l'apparence bouton par défaut */
+  display: block;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gallery-tile__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #241710;
+}
+/* (ancien) vidéo inline */
+
+.gallery-tile__play {
+  /* Bouton lecture centré sur les tuiles vidéo */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 250, 243, .9);
+  color: var(--brown);
+  font-size: 1.3rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  transition: transform .25s ease, background .25s ease;
+}
+
+.gallery-tile:hover .gallery-tile__play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #fffaf3;
+}
+/* ===== VISIONNEUSE PLEIN ÉCRAN (Lightbox) ===== */
+/* Visionneuse plein ecran, navigation, legendes et miniatures. */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 12, 6, .92);
+  backdrop-filter: blur(3px);
+  animation: lightbox-fade .25s ease;
+}
+
+.lightbox__topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  color: #f0e4d4;
+}
+
+.lightbox__counter {
+  font-size: .82rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .8;
+}
+
+.lightbox__close {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.lightbox__close:hover {
+  background: rgba(255, 255, 255, .16);
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.lightbox__nav:hover {
+  background: rgba(255, 255, 255, .18);
+}
+
+.lightbox__nav--prev {
+  left: 18px;
+}
+
+.lightbox__nav--next {
+  right: 18px;
+}
+
+.lightbox__stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  max-width: min(1200px, 92vw);
+  max-height: 82vh;
+  margin: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  animation: lightbox-pop .28s ease;
+}
+
+.lightbox__media {
+  max-width: 100%;
+  max-height: 74vh;
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  object-fit: contain;
+  background: #241710;
+}
+
+.lightbox__caption {
+  display: grid;
+  gap: 3px;
+  color: #f0e4d4;
+  text-align: center;
+}
+
+.lightbox__caption strong {
+  font: 500 1.3rem Georgia, serif;
+}
+
+.lightbox__caption span {
+  font-size: .86rem;
+  opacity: .8;
+}
+
+.lightbox__thumbs {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  max-width: 92vw;
+  gap: 8px;
+  padding: 8px 10px;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  border-radius: 30px;
+  background: rgba(20, 12, 6, .5);
+}
+
+.lightbox__thumb {
+  position: relative;
+  width: 60px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+
+.lightbox__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lightbox__thumb:hover {
+  opacity: .85;
+}
+
+.lightbox__thumb.is-active {
+  border-color: var(--sand);
+  opacity: 1;
+}
+
+.lightbox__thumb-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, .35);
+  color: #fff;
+  font-size: .8rem;
+}
+/* Animation de fondu a l'ouverture de la visionneuse. */
+
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+/* Animation d'apparition du media dans la visionneuse. */
+
+@keyframes lightbox-pop {
+  from {
+    opacity: 0;
+    transform: scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* Mise en page responsive jusqu'a 640px. */
+
+@media (max-width: 640px) {
+  .lightbox__nav {
+    width: 44px;
+    height: 44px;
+    font-size: 1.6rem;
+  }
+
+  .lightbox__nav--prev {
+    left: 8px;
+  }
+
+  .lightbox__nav--next {
+    right: 8px;
+  }
+
+  .lightbox__thumb {
+    width: 48px;
+    height: 36px;
+  }
+
+  .lightbox__media {
+    max-height: 66vh;
+  }
+}
+/* ===== ACCUEIL : section "Vos retours" (avis clients) ===== */
+/* Avis clients et cartes de presentation des offres de mariage. */
+
+.testimonials {
+  background: var(--cream);
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+/* 3 avis par ligne */
+
+.testimonial {
+  position: relative;
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 28px 24px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.testimonial__quote {
+  position: absolute;
+  top: 6px;
+  left: 18px;
+  color: rgba(120, 92, 62, .22);
+  font: 700 4rem/1 Georgia, serif;
+}
+/* grand guillemet décoratif */
+
+.testimonial blockquote {
+  position: relative;
+  margin: 8px 0 0;
+  color: var(--brown);
+  font: italic 400 1.02rem/1.6 Georgia, serif;
+}
+/* le texte de l'avis */
+
+.testimonial figcaption {
+  display: grid;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+/* nom + contexte en bas */
+
+.testimonial figcaption strong {
+  color: var(--brown);
+  font-family: Georgia, serif;
+}
+
+.testimonial figcaption span {
+  color: var(--muted);
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.wedding-section {
+  padding-top: 18px;
+}
+
+.wedding-card {
+  padding: 28px;
+  border-top: 4px solid var(--sand);
+  text-align: center;
+}
+
+.wedding-card h3 {
+  margin: 0;
+  font: 500 1.7rem Georgia, serif;
+}
+
+.wedding-card strong {
+  margin: 12px 0;
+  font: 600 2rem Georgia, serif;
+}
+
+.wedding-card p {
+  flex: 1;
+  color: var(--muted);
+}
+/* Presentation du photographe et carrousel de photos. */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.about-carousel {
+  min-width: 0;
+}
+
+.about-carousel__track {
+  display: flex;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.about-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.about-carousel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: clamp(360px, 48vw, 620px);
+  margin: 0;
+  overflow: hidden;
+  background: #352519;
+  scroll-snap-align: start;
+}
+
+.about-carousel__slide::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(25, 16, 10, .78));
+  content: '';
+  pointer-events: none;
+}
+
+.about-carousel__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-carousel__slide figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 19px;
+  left: 20px;
+  display: grid;
+  gap: 3px;
+  color: white;
+}
+
+.about-carousel__slide figcaption strong {
+  font: 500 1.5rem Georgia, serif;
+}
+
+.about-carousel__slide figcaption span {
+  color: #f0e4d4;
+  font-size: .8rem;
+}
+
+.about-copy h2 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.about-copy p {
+  margin: 0 0 16px;
+}
+/* Coordonnees, formulaire de contact et reservation de rendez-vous. */
+
+.contact-layout {
+  display: grid;
+  width: min(760px, calc(100% - 48px));
+  gap: 24px;
+  padding-block: 48px 80px;
+}
+
+.contact-panel {
+  padding: 30px;
+  background: var(--brown);
+  color: var(--paper);
+  text-align: center;
+}
+
+.contact-panel .eyebrow {
+  color: var(--sand);
+}
+
+.contact-panel h2, .contact-form h2 {
+  margin: 5px 0;
+  font: 500 2rem Georgia, serif;
+}
+
+.contact-panel > p {
+  color: #dfcfbb;
+}
+
+.contact-panel dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 32px;
+  margin: 20px 0 0;
+}
+
+.contact-panel dl > div {
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, .17);
+}
+
+.contact-panel dt {
+  color: var(--sand);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.contact-panel dd {
+  margin: 3px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-form {
+  min-width: 0;
+  padding: clamp(22px, 5vw, 42px);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.contact-form [hidden] {
+  display: none;
+}
+
+.contact-form__intro {
+  text-align: center;
+}
+
+.contact-form__intro > p:not(.form-intro) {
+  max-width: 520px;
+  margin: 8px auto;
+  color: var(--muted);
+}
+
+.form-intro, .booking-note {
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.booking-calendar {
+  display: grid;
+  max-width: 520px;
+  gap: 15px;
+  margin: 24px auto 30px;
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid #e8ded1;
+  border-radius: 8px;
+  background: #fffcf7;
+  text-align: center;
+}
+
+.booking-calendar__heading {
+  text-align: center;
+}
+
+.booking-calendar__heading .eyebrow {
+  font-size: .62rem;
+  letter-spacing: .14em;
+}
+
+.booking-calendar__heading h3 {
+  margin: 4px 0 0;
+  font: 500 1.35rem Georgia, serif;
+}
+
+.booking-calendar__retry {
+  justify-self: center;
+}
+
+.contact-details {
+  min-width: 0;
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+}
+
+.contact-details legend {
+  width: 100%;
+  padding: 0;
+  color: var(--brown);
+  font: 500 1.35rem Georgia, serif;
+  text-align: center;
+}
+
+.contact-details > .booking-note {
+  text-align: center;
+}
+
+.contact-details > .button {
+  display: flex;
+  width: 100%;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendar-nav button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--brown);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.calendar-nav button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+}
+
+.calendar-nav h4 {
+  margin: 0;
+  font: 500 1rem Georgia, serif;
+  text-transform: capitalize;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.calendar-grid .day-name {
+  display: grid;
+  min-height: 28px;
+  place-items: center;
+  color: var(--muted);
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+.day-cell {
+  display: grid;
+  min-width: 0;
+  min-height: 40px;
+  place-items: center;
+  border: 1px solid #e8ded1;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--brown);
+  font: inherit;
+  font-size: .84rem;
+}
+
+button.day-cell {
+  cursor: pointer;
+}
+
+button.day-cell:hover:not(:disabled), .day-cell.today {
+  border-color: #9c7953;
+}
+
+button.day-cell.selected {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: white;
+}
+
+button.day-cell:disabled {
+  cursor: not-allowed;
+  background: #f4f0eb;
+  color: #b7aea4;
+}
+
+.day-cell.empty {
+  border-color: transparent;
+  background: transparent;
+}
+
+.booking-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.booking-selection p, .booking-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.booking-selection strong {
+  color: var(--brown);
+  text-transform: capitalize;
+}
+
+.booking-times {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+
+.booking-time-label {
+  margin: 0;
+  color: var(--brown);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.time-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.slot-btn {
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid #d9c7b2;
+  border-radius: 20px;
+  background: white;
+  color: var(--brown);
+  cursor: pointer;
+  font: inherit;
+  font-size: .76rem;
+}
+
+.slot-btn:hover, .slot-btn.selected {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: white;
+}
+
+.booking-calendar .booking-note {
+  margin: 0;
+  font-size: .74rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.form-grid label, .login-card > label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: .73rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.form-grid input, .form-grid select, .form-grid textarea, .login-card input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fffdf9;
+  color: var(--brown);
+  font-size: .9rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.form-grid textarea {
+  resize: vertical;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+.honeypot {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.booking-note {
+  margin: 0 0 16px;
+}
+
+.form-status {
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: .86rem;
+}
+
+.form-status--success {
+  background: #e5f0df;
+  color: #365b2c;
+}
+
+.form-status--error {
+  background: #f8e3df;
+  color: #8a2920;
+}
+
+.booking-confirmation {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.booking-confirmation p {
+  color: var(--muted);
+}
+
+.booking-confirmation .button {
+  margin-top: 12px;
+}
+/* Pied de page du site public et liens vers les reseaux sociaux. */
+
+.site-footer {
+  padding: 24px max(24px, calc((100% - 1160px) / 2)) 10px;
+  background: #2c1c10;
+  color: #e9ddce;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr .8fr 1fr;
+  gap: 22px;
+}
+
+.footer-grid h2 {
+  margin: 0 0 8px;
+  color: white;
+  font: 500 1.08rem Georgia, serif;
+}
+
+.footer-about img {
+  width: 128px;
+  max-height: 44px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.footer-about p, .footer-grid > div > p, .footer-grid > div > a {
+  color: #bcae9e;
+  font-size: .84rem;
+}
+
+.footer-links {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #bcae9e;
+  font-size: .84rem;
+}
+
+.footer-grid a:hover {
+  color: var(--sand);
+}
+
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.social-links a {
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 30px;
+  font-size: .77rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: #968879;
+  font-size: .72rem;
+}
+
+.footer-admin-link {
+  color: #bcae9e;
+  font-size: .7rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-admin-link:hover {
+  color: var(--sand);
+}

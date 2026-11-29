@@ -1,0 +1,357 @@
+/**
+ * Styles pour le module de gestion des tâches et rappels (PHASE 6)
+ * Interface moderne de gestion des tâches avec priorités et statuts
+ */
+
+/* Panel principal */
+.tasks-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* En-tête */
+.tasks-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 2rem;
+}
+
+.tasks-header h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.tasks-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 1rem;
+}
+
+.tasks-stats .stat {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.tasks-stats .stat-value {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+  color: #333;
+}
+
+.tasks-stats .stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Contrôles */
+.tasks-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.tasks-filters {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+.filter-btn:hover {
+  border-color: #5A5FDE;
+  color: #5A5FDE;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  color: white;
+  border-color: #5A5FDE;
+  box-shadow: 0 4px 12px rgba(90, 95, 222, 0.3);
+}
+
+/* Liste des tâches */
+.tasks-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.task-card {
+  background: white;
+  border: 1px solid #eee;
+  border-left: 4px solid #FF9800;
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.task-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.task-card--pending {
+  border-left-color: #FF9800;
+  background: #fffbf0;
+}
+
+.task-card--in_progress {
+  border-left-color: #2196F3;
+  background: #f1f8ff;
+}
+
+.task-card--done {
+  border-left-color: #4CAF50;
+  background: #f1f8f4;
+  opacity: 0.8;
+}
+
+.task-card--cancelled {
+  border-left-color: #9E9E9E;
+  background: #f5f5f5;
+  opacity: 0.6;
+}
+
+.task-card--overdue {
+  border-left-color: #EF5350;
+  background: #fef5f5;
+  box-shadow: 0 0 0 1px #ffcccc;
+}
+
+/* En-tête de la tâche */
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.task-title-section {
+  flex: 1;
+}
+
+.task-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.task-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.task-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.task-badge--priority {
+  background-color: #FFA726;
+}
+
+.task-badge--status {
+  background-color: #2196F3;
+}
+
+/* Description */
+.task-description {
+  margin: 1rem 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Métadonnées */
+.task-metadata {
+  display: flex;
+  gap: 1.5rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.task-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Actions */
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.task-actions .button {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  flex: 0 1 auto;
+}
+
+.btn-delete-task {
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.btn-delete-task:hover {
+  opacity: 1;
+}
+
+.btn-edit-task {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.btn-edit-task:hover {
+  background: #e0e0e0;
+  border-color: #999;
+}
+
+.btn-status-change {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-status-change:hover {
+  box-shadow: 0 4px 12px rgba(90, 95, 222, 0.3);
+  transform: translateY(-2px);
+}
+
+/* État vide */
+.tasks-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 2px dashed #ddd;
+  color: #888;
+}
+
+.tasks-empty p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* Modal spécifique aux tâches */
+.status-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.status-btn {
+  padding: 0.75rem;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+.status-btn:hover {
+  border-color: #5A5FDE;
+  color: #5A5FDE;
+}
+
+.status-btn.active {
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  color: white;
+  border-color: #5A5FDE;
+  box-shadow: 0 4px 12px rgba(90, 95, 222, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tasks-panel {
+    padding: 1rem;
+  }
+
+  .tasks-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tasks-filters {
+    width: 100%;
+  }
+
+  .filter-btn {
+    flex: 1;
+  }
+
+  .task-header {
+    flex-direction: column;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+
+  .task-actions .button {
+    flex: 1;
+  }
+
+  .status-buttons {
+    grid-template-columns: 1fr;
+  }
+}

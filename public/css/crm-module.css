@@ -1,0 +1,637 @@
+/**
+ * Styles pour le module CRM - Gestion des clients
+ * Interface professionnelle avec cartes, filtres et modales
+ */
+
+/* En-tête CRM avec statistiques */
+.crm-header {
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  border-radius: 12px;
+  padding: 2rem;
+  color: white;
+}
+
+.crm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+/* Contrôles de recherche et filtres */
+.crm-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.crm-search {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: white;
+  color: #333;
+}
+
+.crm-search::placeholder {
+  color: #999;
+}
+
+.crm-stage-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.filter-btn.active {
+  background: white;
+  color: #5A5FDE;
+  border-color: white;
+  font-weight: bold;
+}
+
+/* Liste des clients */
+.crm-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.crm-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: #999;
+  font-size: 1.1rem;
+}
+
+/* Carte client */
+.crm-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.crm-card:hover {
+  box-shadow: 0 8px 24px rgba(90, 95, 222, 0.15);
+  border-color: #5A5FDE;
+  transform: translateY(-2px);
+}
+
+.crm-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 1rem;
+}
+
+.crm-card__info h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.crm-card__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.crm-card__contact a {
+  color: #5A5FDE;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.crm-card__contact a:hover {
+  color: #9B7DFF;
+  text-decoration: underline;
+}
+
+.crm-card__stage {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.crm-card__body {
+  flex: 1;
+  padding: 1.5rem;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.crm-card__body p {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+.crm-card__body strong {
+  color: #333;
+}
+
+.crm-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.crm-card__activity {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.btn-open-details {
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.btn-open-details:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 12px rgba(90, 95, 222, 0.3);
+}
+
+/* Modale Client */
+.crm-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #999;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+  color: #333;
+}
+
+/* En-tête de la modale client */
+.client-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  color: white;
+}
+
+.client-modal-header h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.8rem;
+}
+
+.client-modal-header p {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+.stage-badge {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  color: white;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Onglets */
+.client-modal-tabs {
+  display: flex;
+  border-bottom: 2px solid #f0f0f0;
+  background: #fafafa;
+  position: sticky;
+  top: 0;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 1rem;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #999;
+  transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+  color: #5A5FDE;
+}
+
+.tab-btn.active {
+  color: #5A5FDE;
+  border-bottom-color: #5A5FDE;
+  background: white;
+}
+
+/* Contenu des onglets */
+.client-modal-body {
+  padding: 2rem;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.info-section {
+  margin-bottom: 2rem;
+}
+
+.info-section h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: #333;
+  font-size: 1.1rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 0.5rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.info-row label {
+  font-weight: bold;
+  color: #666;
+  min-width: 150px;
+  font-size: 0.95rem;
+}
+
+.info-row p {
+  margin: 0;
+  color: #333;
+  flex: 1;
+}
+
+.info-row a {
+  color: #5A5FDE;
+  text-decoration: none;
+}
+
+.info-row a:hover {
+  text-decoration: underline;
+}
+
+/* Historique */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.history-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-left: 4px solid #5A5FDE;
+  border-radius: 4px;
+  align-items: flex-start;
+}
+
+.history-item__type {
+  background: #5A5FDE;
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  white-space: nowrap;
+  margin-top: 0.3rem;
+}
+
+.history-item__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.history-item__content strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #333;
+}
+
+.history-item__content p {
+  margin: 0 0 0.3rem 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.history-item__content small {
+  color: #999;
+  font-size: 0.85rem;
+}
+
+.history-item__amount {
+  font-weight: bold;
+  color: #5A5FDE;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+/* Activités */
+.activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.activity-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 6px;
+  border-left: 3px solid #5A5FDE;
+}
+
+.activity-item.completed {
+  opacity: 0.6;
+  background: #f0f0f0;
+  border-left-color: #ccc;
+}
+
+.activity-item.completed .activity-content strong {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.activity-checkbox {
+  margin-top: 0.3rem;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
+
+.activity-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-content strong {
+  display: block;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+
+.activity-content small {
+  display: block;
+  color: #999;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.activity-content p {
+  margin: 0.3rem 0 0 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.btn-delete-activity {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.btn-delete-activity:hover {
+  color: #e74c3c;
+}
+
+/* Formulaire d'activité */
+.activity-form {
+  background: #fafafa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.activity-form h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.activity-form select,
+.activity-form input,
+.activity-form textarea {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.activity-form select:focus,
+.activity-form input:focus,
+.activity-form textarea:focus {
+  outline: none;
+  border-color: #5A5FDE;
+  box-shadow: 0 0 0 3px rgba(90, 95, 222, 0.1);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(90, 95, 222, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Bouton Modifier */
+.btn-edit-client {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f0f0f0;
+  border: 2px solid #5A5FDE;
+  color: #5A5FDE;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-edit-client:hover {
+  background: #5A5FDE;
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .crm-list {
+    grid-template-columns: 1fr;
+  }
+
+  .crm-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .client-modal-header {
+    flex-direction: column;
+  }
+
+  .modal-content {
+    width: 95%;
+    max-height: 90vh;
+  }
+
+  .info-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .info-row label {
+    min-width: unset;
+  }
+}

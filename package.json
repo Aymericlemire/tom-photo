@@ -1,0 +1,29 @@
+{
+  "name": "tom-photo-simple",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server/index.js",
+    "start": "node server/index.js",
+    "setup:admin": "node scripts/setup-admin.mjs",
+    "test": "node --test",
+    "check:static": "node scripts/check-project.mjs",
+    "check": "npm run check:static && npm test",
+    "audit:dependencies": "npm audit"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^17.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.0.1",
+    "express-session": "^1.18.2",
+    "file-type": "^21.0.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^10.0.16",
+    "pdfkit": "^0.17.2",
+    "zod": "^4.1.5"
+  }
+}

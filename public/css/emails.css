@@ -1,0 +1,307 @@
+/**
+ * Styles pour le panel de suivi des emails automatisés
+ * Interface de consultation des envois, erreurs et logs
+ */
+
+.emails-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* En-tête */
+.emails-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 2rem;
+}
+
+.emails-header h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.emails-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.emails-stats .stat {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.emails-stats .stat-value {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+  color: #333;
+}
+
+.emails-stats .stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Filtres */
+.emails-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: #666;
+}
+
+.filter-btn:hover {
+  border-color: #5A5FDE;
+  color: #5A5FDE;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #5A5FDE 0%, #9B7DFF 100%);
+  color: white;
+  border-color: #5A5FDE;
+  box-shadow: 0 4px 12px rgba(90, 95, 222, 0.3);
+}
+
+/* Liste des emails */
+.emails-list {
+  margin-bottom: 2rem;
+}
+
+.email-card {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: all 0.2s ease;
+}
+
+.email-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.email-card--sent {
+  background: #f0f9f7;
+}
+
+.email-card--error {
+  background: #fef5f5;
+}
+
+.email-card--pending {
+  background: #fffbf0;
+}
+
+.email-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.email-header strong {
+  display: block;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.email-email {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.email-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.email-badge--sent {
+  background: #E8F5E9;
+  color: #4CAF50;
+}
+
+.email-badge--error {
+  background: #FFEBEE;
+  color: #F44336;
+}
+
+.email-badge--pending {
+  background: #FFF8DC;
+  color: #FFB800;
+}
+
+/* Contenu de l'email */
+.email-content {
+  margin-bottom: 1rem;
+}
+
+.email-type {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.email-subject {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.75rem;
+  padding-left: 1rem;
+  border-left: 3px solid #5A5FDE;
+}
+
+.email-metadata {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+  color: #888;
+  flex-wrap: wrap;
+}
+
+.email-error {
+  color: #F44336;
+  font-weight: 600;
+}
+
+/* Actions */
+.email-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.email-actions .button {
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Bouton de resend (vert/doré) */
+.button--success {
+  background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+  color: white;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.button--success:hover {
+  background: linear-gradient(135deg, #45a049 0%, #76b575 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.button--success:active {
+  transform: translateY(0);
+}
+
+/* Configuration */
+.emails-config {
+  background: #f5f7fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.emails-config h3 {
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.emails-config p {
+  margin: 0 0 0.75rem 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.emails-config ul {
+  margin: 0 0 1rem 0;
+  padding-left: 1.5rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.emails-config li {
+  margin-bottom: 0.5rem;
+}
+
+.emails-config small {
+  color: #888;
+  font-style: italic;
+}
+
+/* État vide */
+.emails-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 2px dashed #ddd;
+  color: #888;
+}
+
+.emails-empty p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .emails-panel {
+    padding: 1rem;
+  }
+
+  .emails-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .emails-filters {
+    flex-direction: column;
+  }
+
+  .filter-btn {
+    width: 100%;
+  }
+
+  .email-header {
+    flex-direction: column;
+  }
+
+  .email-actions {
+    width: 100%;
+  }
+
+  .email-actions .button {
+    flex: 1;
+  }
+}

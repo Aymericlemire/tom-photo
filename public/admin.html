@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <!-- Métadonnées essentielles de la page d’administration. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration — Tom Photo</title>
+  <!-- Feuilles de style et script de l’interface d’administration. -->
+  <link rel="stylesheet" href="/css/public-site.css">
+  <link rel="stylesheet" href="/css/admin-simple.css">
+  <link rel="stylesheet" href="/css/admin-modern-colors.css">
+  <link rel="stylesheet" href="/css/reservations.css">
+  <link rel="stylesheet" href="/css/emails.css">
+  <link rel="stylesheet" href="/css/tasks.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <!-- Zone de notification accessible, affichée par le script après une action. -->
+  <div id="status-banner" class="admin-toast" hidden><p id="status" role="status" aria-live="polite"></p>
+    <button id="dismiss-status" type="button" aria-label="Fermer le message">×</button></div>
+  <!-- Formulaire de connexion affiché lorsque l’utilisateur n’est pas connecté. -->
+  <main id="login-view" class="admin-login" hidden>
+    <a class="admin-back" href="/">← Retour au site</a>
+    <form id="login" class="login-card">
+      <span class="eyebrow eyebrow--dark">Espace privé</span>
+      <h1>Administration</h1>
+      <p>Votre studio, vos images et vos clients, réunis au même endroit.</p>
+      <label>Identifiant <input name="username" autocomplete="username" required></label>
+      <label>Mot de passe <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button--dark" type="submit">Se connecter</button>
+    </form>
+  </main>
+  <!-- Interface principale, affichée après authentification. -->
+  <div id="dashboard" class="admin-shell" hidden>
+    <!-- Navigation entre les sections de gestion. -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand"><img id="admin-logo" src="/images/logo-header.png" alt="">
+        <span><strong id="admin-brand">Tom Photo</strong><small>ESPACE ADMINISTRATEUR</small></span></div>
+      <span class="admin-sidebar__label">ESPACE DE GESTION</span>
+      <!-- Boutons de navigation utilisés pour choisir la section active. -->
+      <nav class="admin-nav" aria-label="Navigation de l’administration">
+        <button class="admin-nav__item is-active" data-section="overview" type="button" aria-current="page"><span>⌂</span>Tableau de bord</button>
+        <button class="admin-nav__item" data-section="crm" type="button"><span>◉</span>Clients</button>
+        <button class="admin-nav__item" data-section="reservations" type="button"><span>📅</span>Calendrier</button>
+        <button class="admin-nav__item" data-section="inquiries" type="button"><span>✉</span>Demandes de devis</button>
+        <button class="admin-nav__item" data-section="quotes" type="button"><span>▤</span>Devis</button>
+        <button class="admin-nav__item" data-section="invoices" type="button"><span>▤</span>Factures</button>
+        <button class="admin-nav__item" data-section="expenses" type="button"><span>€</span>Dépenses</button>
+        <button class="admin-nav__item" data-section="emails" type="button"><span>📧</span>Emails</button>
+        <button class="admin-nav__item" data-section="tasks" type="button"><span>✓</span>Tâches</button>
+        <button class="admin-nav__item" data-section="pages" type="button"><span>▤</span>Pages du site</button>
+        <button class="admin-nav__item" data-section="gallery" type="button"><span>▧</span>Galerie</button>
+      </nav>
+      <footer class="admin-sidebar__footer"><a href="/">← Retour au site</a>
+        <button type="button" class="admin-sidebar__logout" id="logout">Se déconnecter</button></footer>
+    </aside>
+    <!-- Contenu des sections d’administration. -->
+    <main class="admin-main">
+      <div class="admin-topline"><span>ADMINISTRATION <b>·</b> <span id="top-brand">Tom Photo</span></span>
+        <span class="admin-status"><i></i> Session sécurisée</span></div>
+      <!-- Vue d’ensemble, statistiques et raccourcis vers les tâches courantes. -->
+      <section id="section-overview" class="dashboard">
+        <header class="dashboard-heading"><div><span class="admin-section-kicker">VOTRE ESPACE DE PILOTAGE</span>
+          <h2 id="welcome">Bonjour, Tom Photo</h2><p>Une vue claire de votre activité et de vos prochaines actions.</p></div></header>
+        <div id="activity-dashboard" aria-label="Activité du studio"></div>
+        <div id="finance-dashboard" aria-label="Pilotage financier"></div>
+        <details class="finance-site-details"><summary>Statistiques du site</summary>
+          <section class="dashboard-stats" aria-label="Statistiques de votre site" id="admin-stats"></section>
+        </details>
+        <section class="admin-shortcuts" aria-labelledby="shortcuts-heading">
+          <div class="admin-shortcuts__heading"><div><span class="admin-section-kicker">ALLER À L’ESSENTIEL</span><h3 id="shortcuts-heading">Votre studio au quotidien</h3></div>
+            <p>Tout ce dont vous avez besoin, à portée de clic.</p></div>
+          <div class="admin-shortcuts__grid">
+            <button type="button" data-open-section="quotes"><span aria-hidden="true">▤</span><strong>Préparer un devis</strong><small>Créer ou retrouver une proposition</small><b aria-hidden="true">↗</b></button>
+            <button type="button" data-open-section="invoices"><span aria-hidden="true">↗</span><strong>Gérer les factures</strong><small>Suivre les règlements clients</small><b aria-hidden="true">↗</b></button>
+            <button type="button" data-open-section="expenses"><span aria-hidden="true">€</span><strong>Suivre les dépenses</strong><small>Ajouter un justificatif</small><b aria-hidden="true">↗</b></button>
+          </div>
+        </section>
+      </section>
+      <!-- Formulaire de modification des textes principaux du site. -->
+      <section id="section-pages" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Pages du site</h1>
+          <p>Modifiez les textes principaux des pages du site.</p></div></header>
+        <div class="editor-section"><h2>Textes principaux</h2>
+          <p>Les autres contenus restent conservés dans la base, mais ne sont pas encore modifiables ici.</p>
+          <form id="content-form" class="admin-simple-form">
+            <label>Nom du site <input name="brand" maxlength="240" required></label>
+            <label>Phrase de présentation <textarea name="tagline" maxlength="600" rows="2"></textarea></label>
+            <label>Titre d’accueil <input name="title" maxlength="240" required></label>
+            <label>Sous-titre d’accueil <input name="subtitle" maxlength="240"></label>
+            <button class="button button--dark" type="submit">Enregistrer les textes</button>
+          </form>
+        </div>
+      </section>
+      <!-- Interface de gestion des catégories, photos et vidéos. -->
+      <section id="section-gallery" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Galerie</h1>
+          <p>Organisez vos catégories, photos et vidéos.</p></div></header>
+        <div id="gallery-editor" class="editor-section"></div>
+      </section>
+      <!-- Liste paginée des demandes de devis reçues. -->
+      <section id="section-inquiries" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Demandes de devis</h1>
+          <p>Consultez et suivez les demandes reçues.</p></div></header>
+        <div class="editor-section"><h2>Demandes reçues</h2>
+          <button type="button" class="button button--outline button--small" id="refresh-inquiries">Actualiser</button>
+          <div id="inquiries"></div>
+          <div class="admin-pagination"><button type="button" class="button button--outline" id="previous">Précédent</button>
+            <span id="page-label"></span><button type="button" class="button button--outline" id="next">Suivant</button></div></div>
+      </section>
+      <!-- Création et suivi des devis commerciaux. -->
+      <section id="section-quotes" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Devis</h1>
+          <p>Préparez vos devis TTC et envoyez-les en PDF.</p></div></header>
+        <div id="quotes-editor"></div>
+      </section>
+      <!-- Factures émises et règlements enregistrés. -->
+      <section id="section-invoices" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Factures</h1>
+          <p>Émettez et suivez vos factures de prestations.</p></div></header>
+        <div id="invoices-editor"></div>
+      </section>
+      <!-- Suivi interne des dépenses et de leurs justificatifs. -->
+      <section id="section-expenses" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Dépenses</h1>
+          <p>Enregistrez vos dépenses et leurs justificatifs.</p></div></header>
+        <div id="expenses-editor"></div>
+      </section>
+      <!-- Interface de suivi des contacts et des relations clients. -->
+      <section id="section-crm" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Vos clients, au même endroit.</h1>
+          <p>Un suivi clair pour chaque relation et chaque projet.</p></div></header>
+        <div id="crm-editor"></div>
+      </section>
+      <!-- Calendrier et gestion des rendez-vous. -->
+      <section id="section-reservations" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Calendrier et rendez-vous</h1>
+          <p>Organisez et suivez vos séances photo.</p></div></header>
+        <div id="calendar-editor"></div>
+      </section>
+      <!-- Suivi des emails automatisés. -->
+      <section id="section-emails" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Emails automatisés</h1>
+          <p>Suivi des confirmations, rappels et communications.</p></div></header>
+        <div id="emails-editor"></div>
+      </section>
+      <!-- Gestion des tâches et rappels. -->
+      <section id="section-tasks" hidden>
+        <header class="admin-header"><div><span class="admin-section-kicker">ESPACE DE GESTION</span><h1>Tâches et rappels</h1>
+          <p>Organisez et suivez vos tâches quotidiennes.</p></div></header>
+        <div id="tasks-editor"></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

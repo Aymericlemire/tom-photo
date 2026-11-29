@@ -1,0 +1,329 @@
+/* Variables de thème et styles visuels communs au site. */
+
+:root {
+  color-scheme: light;
+  --color-text: #302820;
+  --color-background: #f7f4ef;
+  --color-surface: #fff;
+  --color-hover: #584536;
+  --color-error: #a42525;
+  --color-border: #9a8d7e;
+  --font-body: Arial, sans-serif;
+  --font-heading: Georgia, serif;
+  --page-width: 1200px;
+  --space-section: 3rem;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+/* Règles de dimensionnement et styles de base partagés. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+/* Lien d’accès au contenu principal pour la navigation au clavier. */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  background: white;
+  z-index: 5;
+}
+/* Mise en page de l’en-tête, de la marque et de la navigation. */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 5%;
+  background: var(--color-surface);
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+nav a, .footer a {
+  text-decoration: none;
+}
+
+nav a:hover, .footer a:hover {
+  text-decoration: underline;
+}
+/* Bannière principale, image d’arrière-plan et contenu d’introduction. */
+
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  color: white;
+  background: #34302b;
+  overflow: hidden;
+}
+
+.hero img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .46;
+}
+
+.hero-content {
+  position: relative;
+  width: min(var(--page-width), 90%);
+  margin: auto;
+  padding: 5rem 0;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .75rem;
+  font-weight: bold;
+}
+/* Largeur et espacements communs des sections de page. */
+
+.section {
+  width: min(var(--page-width), 90%);
+  margin: auto;
+  padding: var(--space-section) 0;
+}
+
+.section-intro {
+  max-width: 700px;
+}
+/* Grille adaptative des cartes et des contenus répétés. */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.card img, .card video {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  background: var(--color-text);
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+/* Disposition et interactions des filtres de contenu. */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.5rem 0;
+}
+/* Apparence commune et états interactifs des boutons. */
+
+button, .button {
+  display: inline-block;
+  border: 1px solid var(--color-text);
+  background: var(--color-text);
+  color: white;
+  padding: .8rem 1.1rem;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover, .button:hover {
+  background: var(--color-hover);
+}
+
+button:focus-visible, .button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #af6b24;
+  outline-offset: 3px;
+}
+
+button:active, .button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary, .filter {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.secondary:hover, .filter:hover, .filter[aria-pressed="true"] {
+  background: var(--color-hover);
+  color: white;
+}
+/* Mise en page du contenu sur une ou deux colonnes. */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.split img {
+  width: 100%;
+  max-height: 550px;
+  object-fit: cover;
+}
+/* Apparence des panneaux de contenu et des champs de formulaire. */
+
+.panel {
+  background: var(--color-surface);
+  padding: 2rem;
+  margin: 1.5rem 0;
+}
+
+label {
+  display: block;
+  margin: 1rem 0;
+  font-weight: bold;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  margin-top: .35rem;
+  padding: .7rem;
+  border: 1px solid var(--color-border);
+  font: inherit;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+}
+/* Pied de page du site et messages d’information. */
+
+.footer {
+  padding: 2rem 5%;
+  background: var(--color-text);
+  color: white;
+}
+
+.notice {
+  padding: 1rem 5%;
+}
+
+.error {
+  color: var(--color-error);
+}
+/* Largeur maximale de la page d’administration simplifiée. */
+
+.admin {
+  max-width: 900px;
+}
+/* Détails des demandes de contact et retours à la ligne. */
+
+.inquiry {
+  border-top: 1px solid #ddd;
+  padding: 1.5rem 0;
+  overflow-wrap: anywhere;
+}
+
+.inquiry p {
+  white-space: pre-wrap;
+}
+/* Disposition des commandes de pagination. */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+/* Adaptation de la mise en page à la largeur d’écran indiquée. */
+
+@media (min-width: 701px) {
+  :root {
+    --space-section: 5rem;
+  }
+
+  .header {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  nav {
+    gap: 1rem;
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
